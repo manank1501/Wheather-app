@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App - Live Location</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="animated-bg">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+        <div class="particles" id="particles"></div>
+    </div>
+
+    <div class="container">
+        <!-- Header with Animation -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="title">
+                    <span class="title-letter">W</span>
+                    <span class="title-letter">e</span>
+                    <span class="title-letter">a</span>
+                    <span class="title-letter">t</span>
+                    <span class="title-letter">h</span>
+                    <span class="title-letter">e</span>
+                    <span class="title-letter">r</span>
+                    <span class="title-letter"> </span>
+                    <span class="title-letter">A</span>
+                    <span class="title-letter">p</span>
+                    <span class="title-letter">p</span>
+                </h1>
+                <p class="subtitle">Get live weather updates for your location</p>
+            </div>
+        </header>
+
+        <!-- Search Section -->
+        <div class="search-section">
+            <div class="search-wrapper">
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    placeholder="Search city, area, town, or country..."
+                    class="search-box"
+                >
+                <span class="search-icon">🔍</span>
+            </div>
+            <button id="searchBtn" class="search-btn">
+                <span class="btn-text">Search</span>
+                <span class="btn-effect"></span>
+            </button>
+            <button id="locationBtn" class="location-btn">
+                <span class="location-icon">📍</span>
+                <span class="btn-text">My Location</span>
+                <span class="btn-effect"></span>
+            </button>
+        </div>
+
+        <!-- Loading State -->
+        <div id="loading" class="loading hidden">
+            <div class="spinner">
+                <div class="spinner-ring"></div>
+                <div class="spinner-ring"></div>
+                <div class="spinner-ring"></div>
+            </div>
+            <p>Loading weather data...</p>
+        </div>
+
+        <!-- Error State -->
+        <div id="error" class="error hidden">
+            <div class="error-icon">⚠️</div>
+            <p id="errorMessage"></p>
+            <button class="retry-btn" onclick="location.reload()">Retry</button>
+        </div>
+
+        <!-- Weather Container -->
+        <div id="weatherContainer" class="weather-container hidden">
+            <!-- Weather Header Card -->
+            <div class="weather-card main-card">
+                <div class="weather-header">
+                    <div class="location-info">
+                        <h2 id="locationName" class="location-name"></h2>
+                        <p id="currentDate" class="current-date"></p>
+                        <p id="condition" class="condition"></p>
+                    </div>
+                    <div class="temp-section">
+                        <img id="weatherIcon" src="" alt="Weather" class="weather-icon">
+                        <span id="temperature" class="temperature"></span>
+                    </div>
+                </div>
+                <div class="weather-desc">
+                    <span id="feelsLike"></span>
+                </div>
+            </div>
+
+            <!-- Weather Details Grid -->
+            <div class="weather-details">
+                <div class="detail-card detail-item">
+                    <div class="detail-icon">💧</div>
+                    <span class="detail-label">Humidity</span>
+                    <span id="humidity" class="detail-value"></span>
+                </div>
+                <div class="detail-card detail-item">
+                    <div class="detail-icon">💨</div>
+                    <span class="detail-label">Wind Speed</span>
+                    <span id="windSpeed" class="detail-value"></span>
+                </div>
+                <div class="detail-card detail-item">
+                    <div class="detail-icon">🔽</div>
+                    <span class="detail-label">Pressure</span>
+                    <span id="pressure" class="detail-value"></span>
+                </div>
+                <div class="detail-card detail-item">
+                    <div class="detail-icon">👁️</div>
+                    <span class="detail-label">Visibility</span>
+                    <span id="visibility" class="detail-value"></span>
+                </div>
+                <div class="detail-card detail-item">
+                    <div class="detail-icon">🌡️</div>
+                    <span class="detail-label">Max Temp</span>
+                    <span id="maxTemp" class="detail-value"></span>
+                </div>
+                <div class="detail-card detail-item">
+                    <div class="detail-icon">❄️</div>
+                    <span class="detail-label">Min Temp</span>
+                    <span id="minTemp" class="detail-value"></span>
+                </div>
+            </div>
+
+            <!-- Forecast Section -->
+            <div class="forecast-section">
+                <h3 class="forecast-title">5-Day Forecast</h3>
+                <div id="forecastContainer" class="forecast-container"></div>
+            </div>
+
+            <!-- Additional Info -->
+            <div class="additional-info">
+                <div class="info-card">
+                    <h4>UV Index</h4>
+                    <div id="uvIndex" class="info-value">N/A</div>
+                </div>
+                <div class="info-card">
+                    <h4>Sunrise</h4>
+                    <div id="sunrise" class="info-value">--:--</div>
+                </div>
+                <div class="info-card">
+                    <h4>Sunset</h4>
+                    <div id="sunset" class="info-value">--:--</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
